@@ -85,7 +85,108 @@ VOLTAR AO INÍCIO
 <footer>
 BLACK DIAMOND © 2026<br>
 Todos os direitos reservados.
+<section id="duel">
+<h2 class="gold">⚔️ DUEL BLACK DIAMOND</h2>
+<p>Dois jogadores. Um vencedor. Quem será o campeão?</p>
+
+<div class="card">
+<h2>🏆 Batalha de conhecimentos</h2>
+<p id="pergunta-duel">Jogador 1, prepare-se!</p>
+<p id="vez-duel">Vez do Jogador 1</p>
+
+<button onclick="iniciarDuel()">COMEÇAR DUELO</button>
+<div id="opcoes-duel"></div>
+<p id="placar-duel">Jogador 1: 0 | Jogador 2: 0</p>
+</div>
+</section>
+
 </footer>
+
+const perguntasDuel = [
+ {
+  pergunta: "Qual é o maior planeta do Sistema Solar?",
+  opcoes: ["Terra", "Júpiter", "Marte"],
+  resposta: 1
+ },
+ {
+  pergunta: "Quantos lados tem um hexágono?",
+  opcoes: ["5", "6", "8"],
+  resposta: 1
+ },
+ {
+  pergunta: "Qual é a capital do Brasil?",
+  opcoes: ["São Paulo", "Brasília", "Rio de Janeiro"],
+  resposta: 1
+ },
+ {
+  pergunta: "Qual animal é conhecido como rei da selva?",
+  opcoes: ["Leão", "Tigre", "Lobo"],
+  resposta: 0
+ }
+];
+
+let rodadaDuel = 0;
+let jogadorDuel = 1;
+let pontosDuel = [0, 0];
+
+function iniciarDuel() {
+ rodadaDuel = 0;
+ jogadorDuel = 1;
+ pontosDuel = [0, 0];
+ mostrarPerguntaDuel();
+}
+
+function mostrarPerguntaDuel() {
+ const p = perguntasDuel[rodadaDuel];
+
+ document.getElementById("pergunta-duel").innerText =
+ p.pergunta;
+
+ document.getElementById("vez-duel").innerText =
+ "Vez do Jogador " + jogadorDuel;
+
+ document.getElementById("opcoes-duel").innerHTML =
+ p.opcoes.map((opcao, i) =>
+ `<button onclick="responderDuel(${i})">${opcao}</button>`
+ ).join("");
+}
+
+function responderDuel(escolha) {
+ if (escolha === perguntasDuel[rodadaDuel].resposta) {
+  pontosDuel[jogadorDuel - 1]++;
+ }
+
+ document.getElementById("placar-duel").innerText =
+ "Jogador 1: " + pontosDuel[0] +
+ " | Jogador 2: " + pontosDuel[1];
+
+ if (jogadorDuel === 1) {
+  jogadorDuel = 2;
+ } else {
+  jogadorDuel = 1;
+  rodadaDuel++;
+ }
+
+ if (rodadaDuel >= perguntasDuel.length) {
+  const resultado =
+   pontosDuel[0] > pontosDuel[1] ? "Jogador 1 venceu!" :
+   pontosDuel[1] > pontosDuel[0] ? "Jogador 2 venceu!" :
+   "Empate!";
+
+  document.getElementById("pergunta-duel").innerText =
+   "🏆 " + resultado;
+
+  document.getElementById("vez-duel").innerText =
+   "Fim do duelo!";
+
+  document.getElementById("opcoes-duel").innerHTML =
+   '<button onclick="iniciarDuel()">JOGAR NOVAMENTE</button>';
+
+  return;
+ }
+
+ mostrarPerguntaDuel();
+}
 
 <script>
 function quiz(){
