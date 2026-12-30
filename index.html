@@ -5,53 +5,142 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Black Diamond</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#090909;color:#fff;
- font-family:Arial,sans-serif;text-align:center
+ margin:0;
+ background:#090909;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ text-align:center;
 }
-header{padding:45px 15px 25px}
-h1{color:#d9b45b;letter-spacing:5px;font-size:34px}
-.gold{color:#d9b45b}
-p{color:#bbb;line-height:1.6}
+
+header{
+ padding:65px 18px 45px;
+ background:radial-gradient(ellipse at top,#30220d,#090909 75%);
+}
+
+h1{
+ color:#e4bd65;
+ letter-spacing:5px;
+ font-size:36px;
+}
+
+h2{color:#e4bd65}
+
+.gold{color:#e4bd65}
+
+p{
+ color:#bbb;
+ line-height:1.6;
+}
+
+section{
+ padding:35px 16px;
+ max-width:1000px;
+ margin:auto;
+}
+
 button{
- background:linear-gradient(135deg,#d9b45b,#98702c);
- color:#090909;border:0;border-radius:9px;
- padding:13px 20px;font-weight:bold;
- margin:8px;cursor:pointer
+ background:linear-gradient(135deg,#e4bd65,#98702c);
+ color:#090909;
+ border:0;
+ border-radius:9px;
+ padding:13px 20px;
+ font-weight:bold;
+ margin:7px;
+ cursor:pointer;
 }
-section{padding:25px 16px}
+
+button:active{transform:scale(.97)}
+
 .cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:15px;max-width:850px;margin:25px auto
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:17px;
+ margin:25px auto;
 }
+
 .card{
- background:#171717;border:1px solid #4b3a1c;
- border-radius:14px;padding:25px 15px
+ background:linear-gradient(145deg,#1b1b1b,#101010);
+ border:1px solid #695020;
+ border-radius:16px;
+ padding:25px 16px;
+ box-shadow:0 8px 25px #0008;
 }
-.card h2{color:#d9b45b}
-#resultado{color:#d9b45b;font-size:18px}
-footer{padding:30px;color:#777}
+
+#resultado{
+ color:#e4bd65;
+ font-size:18px;
+ margin-top:20px;
+}
+
+#duel{
+ background:linear-gradient(180deg,#17130c,#090909);
+ border:1px solid #695020;
+ border-radius:18px;
+ margin:25px auto;
+}
+
+#pergunta-duel{
+ color:white;
+ font-size:20px;
+ font-weight:bold;
+}
+
+#vez-duel{
+ color:#e4bd65;
+ font-weight:bold;
+}
+
+#opcoes-duel{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:5px;
+}
+
+#placar-duel{
+ font-size:17px;
+ color:#e4bd65;
+ font-weight:bold;
+}
+
+.duel-tag{
+ color:#e4bd65;
+ letter-spacing:3px;
+}
+
+footer{
+ padding:30px 15px;
+ color:#777;
+ border-top:1px solid #332819;
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <h1>BLACK DIAMOND</h1>
 <p>O extraordinário começa aqui.</p>
-<p>Entre em um universo de entretenimento,
+<p>Entre em um universo de entretenimento,<br>
 desafios e experiências digitais.</p>
+
 <button onclick="document.getElementById('experiencias').scrollIntoView({behavior:'smooth'})">
 EXPLORAR EXPERIÊNCIAS
 </button>
 </header>
 
 <section id="experiencias">
-<h2 class="gold">Nossas experiências</h2>
+
+<h2>Nossas experiências</h2>
 <p>Descubra, divirta-se e desafie seus conhecimentos.</p>
 
 <div class="cards">
+
 <div class="card">
 <h2>🧠 Quiz</h2>
 <p>Teste seus conhecimentos!</p>
@@ -69,14 +158,51 @@ EXPLORAR EXPERIÊNCIAS
 <p>Descubra fatos surpreendentes.</p>
 <button onclick="curiosidade()">DESCOBRIR</button>
 </div>
+
 </div>
 
-<div id="resultado">Escolha uma experiência para começar!</div>
+<div id="resultado">
+Escolha uma experiência para começar!
+</div>
+
+</section>
+
+<section id="duel">
+
+<p class="duel-tag">BLACK DIAMOND EXCLUSIVE</p>
+<h2>⚔️ DUEL BLACK DIAMOND</h2>
+
+<p>Dois jogadores. Uma batalha. Um campeão!</p>
+
+<div class="card">
+
+<h2>🏆 Batalha de conhecimentos</h2>
+
+<p id="pergunta-duel">
+Preparem-se para o duelo!
+</p>
+
+<p id="vez-duel">
+Jogador 1
+</p>
+
+<div id="opcoes-duel"></div>
+
+<p id="placar-duel">
+Jogador 1: 0 | Jogador 2: 0
+</p>
+
+<button id="iniciar-duel" onclick="iniciarDuel()">
+COMEÇAR DUELO
+</button>
+
+</div>
 </section>
 
 <section>
-<h2 class="gold">Seu universo digital</h2>
+<h2>Seu universo digital</h2>
 <p>Novas experiências estão sendo preparadas.</p>
+
 <button onclick="window.scrollTo({top:0,behavior:'smooth'})">
 VOLTAR AO INÍCIO
 </button>
@@ -85,127 +211,35 @@ VOLTAR AO INÍCIO
 <footer>
 BLACK DIAMOND © 2026<br>
 Todos os direitos reservados.
-<section id="duel">
-<h2 class="gold">⚔️ DUEL BLACK DIAMOND</h2>
-<p>Dois jogadores. Um vencedor. Quem será o campeão?</p>
-
-<div class="card">
-<h2>🏆 Batalha de conhecimentos</h2>
-<p id="pergunta-duel">Jogador 1, prepare-se!</p>
-<p id="vez-duel">Vez do Jogador 1</p>
-
-<button onclick="iniciarDuel()">COMEÇAR DUELO</button>
-<div id="opcoes-duel"></div>
-<p id="placar-duel">Jogador 1: 0 | Jogador 2: 0</p>
-</div>
-</section>
-
 </footer>
 
-const perguntasDuel = [
- {
-  pergunta: "Qual é o maior planeta do Sistema Solar?",
-  opcoes: ["Terra", "Júpiter", "Marte"],
-  resposta: 1
- },
- {
-  pergunta: "Quantos lados tem um hexágono?",
-  opcoes: ["5", "6", "8"],
-  resposta: 1
- },
- {
-  pergunta: "Qual é a capital do Brasil?",
-  opcoes: ["São Paulo", "Brasília", "Rio de Janeiro"],
-  resposta: 1
- },
- {
-  pergunta: "Qual animal é conhecido como rei da selva?",
-  opcoes: ["Leão", "Tigre", "Lobo"],
-  resposta: 0
- }
-];
-
-let rodadaDuel = 0;
-let jogadorDuel = 1;
-let pontosDuel = [0, 0];
-
-function iniciarDuel() {
- rodadaDuel = 0;
- jogadorDuel = 1;
- pontosDuel = [0, 0];
- mostrarPerguntaDuel();
-}
-
-function mostrarPerguntaDuel() {
- const p = perguntasDuel[rodadaDuel];
-
- document.getElementById("pergunta-duel").innerText =
- p.pergunta;
-
- document.getElementById("vez-duel").innerText =
- "Vez do Jogador " + jogadorDuel;
-
- document.getElementById("opcoes-duel").innerHTML =
- p.opcoes.map((opcao, i) =>
- `<button onclick="responderDuel(${i})">${opcao}</button>`
- ).join("");
-}
-
-function responderDuel(escolha) {
- if (escolha === perguntasDuel[rodadaDuel].resposta) {
-  pontosDuel[jogadorDuel - 1]++;
- }
-
- document.getElementById("placar-duel").innerText =
- "Jogador 1: " + pontosDuel[0] +
- " | Jogador 2: " + pontosDuel[1];
-
- if (jogadorDuel === 1) {
-  jogadorDuel = 2;
- } else {
-  jogadorDuel = 1;
-  rodadaDuel++;
- }
-
- if (rodadaDuel >= perguntasDuel.length) {
-  const resultado =
-   pontosDuel[0] > pontosDuel[1] ? "Jogador 1 venceu!" :
-   pontosDuel[1] > pontosDuel[0] ? "Jogador 2 venceu!" :
-   "Empate!";
-
-  document.getElementById("pergunta-duel").innerText =
-   "🏆 " + resultado;
-
-  document.getElementById("vez-duel").innerText =
-   "Fim do duelo!";
-
-  document.getElementById("opcoes-duel").innerHTML =
-   '<button onclick="iniciarDuel()">JOGAR NOVAMENTE</button>';
-
-  return;
- }
-
- mostrarPerguntaDuel();
-}
-
 <script>
+
+// QUIZ
 function quiz(){
  let r=prompt("Qual é o maior planeta do Sistema Solar?");
  if(r===null)return;
+
  document.getElementById("resultado").innerText=
  r.trim().toLowerCase()==="júpiter" ||
  r.trim().toLowerCase()==="jupiter"
- ?"💎 Parabéns! Você acertou!":
- "Não foi dessa vez! A resposta é Júpiter.";
+ ? "💎 Parabéns! Você acertou!"
+ : "Não foi dessa vez! A resposta é Júpiter.";
 }
+
+// DESAFIO
 function desafio(){
  let n=Math.floor(Math.random()*10)+1;
- let r=prompt("Desafio: qual número estou pensando, de 1 a 10?");
+ let r=prompt("Qual número estou pensando, de 1 a 10?");
  if(r===null)return;
+
  document.getElementById("resultado").innerText=
- Number(r)===n?"🎉 Você acertou!":
- "O número era "+n+". Tente novamente!";
+ Number(r)===n
+ ? "🎉 Você acertou!"
+ : "O número era "+n+". Tente novamente!";
 }
+
+// CURIOSIDADES
 function curiosidade(){
  const fatos=[
  "Os polvos possuem três corações!",
@@ -213,9 +247,121 @@ function curiosidade(){
  "A luz do Sol leva cerca de 8 minutos para chegar à Terra.",
  "As girafas possuem a mesma quantidade de vértebras cervicais que os humanos."
  ];
+
  document.getElementById("resultado").innerText=
  fatos[Math.floor(Math.random()*fatos.length)];
 }
+
+// DUEL BLACK DIAMOND
+const perguntasDuel=[
+ {
+ pergunta:"Qual é o maior planeta do Sistema Solar?",
+ opcoes:["Terra","Júpiter","Marte"],
+ resposta:1
+ },
+ {
+ pergunta:"Quantos lados tem um hexágono?",
+ opcoes:["5","6","8"],
+ resposta:1
+ },
+ {
+ pergunta:"Qual é a capital do Brasil?",
+ opcoes:["São Paulo","Brasília","Rio de Janeiro"],
+ resposta:1
+ },
+ {
+ pergunta:"Qual animal é conhecido como rei da selva?",
+ opcoes:["Leão","Tigre","Lobo"],
+ resposta:0
+ }
+];
+
+let rodadaDuel=0;
+let jogadorDuel=1;
+let pontosDuel=[0,0];
+let dueloAtivo=false;
+
+function iniciarDuel(){
+ rodadaDuel=0;
+ jogadorDuel=1;
+ pontosDuel=[0,0];
+ dueloAtivo=true;
+
+ document.getElementById("iniciar-duel").style.display="none";
+
+ atualizarPlacar();
+ mostrarPerguntaDuel();
+}
+
+function atualizarPlacar(){
+ document.getElementById("placar-duel").innerText=
+ "Jogador 1: "+pontosDuel[0]+
+ " | Jogador 2: "+pontosDuel[1];
+}
+
+function mostrarPerguntaDuel(){
+ const p=perguntasDuel[rodadaDuel];
+
+ document.getElementById("pergunta-duel").innerText=
+ p.pergunta;
+
+ document.getElementById("vez-duel").innerText=
+ "Vez do Jogador "+jogadorDuel;
+
+ document.getElementById("opcoes-duel").innerHTML=
+ p.opcoes.map((opcao,i)=>
+ '<button onclick="responderDuel('+i+')">'+opcao+'</button>'
+ ).join("");
+}
+
+function responderDuel(escolha){
+ if(!dueloAtivo)return;
+
+ if(escolha===perguntasDuel[rodadaDuel].resposta){
+ pontosDuel[jogadorDuel-1]++;
+ }
+
+ atualizarPlacar();
+
+ if(jogadorDuel===1){
+ jogadorDuel=2;
+ mostrarPerguntaDuel();
+ return;
+ }
+
+ jogadorDuel=1;
+ rodadaDuel++;
+
+ if(rodadaDuel>=perguntasDuel.length){
+ finalizarDuel();
+ return;
+ }
+
+ mostrarPerguntaDuel();
+}
+
+function finalizarDuel(){
+ dueloAtivo=false;
+
+ let resultado=
+ pontosDuel[0]>pontosDuel[1]
+ ? "🏆 JOGADOR 1 É O CAMPEÃO!"
+ : pontosDuel[1]>pontosDuel[0]
+ ? "🏆 JOGADOR 2 É O CAMPEÃO!"
+ : "🤝 DEU EMPATE!";
+
+ document.getElementById("pergunta-duel").innerText=resultado;
+
+ document.getElementById("vez-duel").innerText=
+ "Fim da competição!";
+
+ document.getElementById("opcoes-duel").innerHTML=
+ '<button onclick="iniciarDuel()">JOGAR NOVAMENTE</button>';
+
+ document.getElementById("iniciar-duel").style.display="none";
+}
+
 </script>
+
 </body>
 </html>
