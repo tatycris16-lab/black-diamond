@@ -2,325 +2,119 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-  <meta name="description" content="Black Diamond — Global Digital Entertainment.">
-  <title>Black Diamond | Global Digital Entertainment</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --gold: #d9b56d;
-      --gold-light: #f5dda0;
-      --black: #090909;
-      --card: #141414;
-      --text: #f5f1e8;
-      --muted: #a9a39a;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--black);
-      color: var(--text);
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-    }
-
-    header {
-      min-height: 78px;
-      padding: 18px 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #292319;
-      background: #0b0b0b;
-    }
-
-    .brand {
-      color: var(--gold-light);
-      font-size: 20px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    .brand span { color: white; }
-
-    nav {
-      display: flex;
-      gap: 24px;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 13px;
-    }
-
-    nav a:hover { color: var(--gold); }
-
-    .hero {
-      min-height: 570px;
-      padding: 100px 8%;
-      display: flex;
-      align-items: center;
-      background:
-        radial-gradient(ellipse at 80% 45%, #6c51201c, transparent 45%),
-        linear-gradient(120deg, #0a0a0a, #11100d);
-    }
-
-    .hero-content {
-      max-width: 690px;
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      letter-spacing: 4px;
-      font-size: 11px;
-      font-weight: bold;
-    }
-
-    h1 {
-      font-size: clamp(42px, 8vw, 76px);
-      line-height: 1.08;
-      margin: 24px 0;
-    }
-
-    h1 span { color: var(--gold-light); }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 510px;
-      font-size: 16px;
-      margin-bottom: 32px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 14px 25px;
-      border-radius: 4px;
-      background: linear-gradient(110deg, #b58b42, #f0d69a);
-      color: #17130c;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    .section {
-      padding: 85px 8%;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .section-title h2 {
-      font-size: 32px;
-      margin-bottom: 10px;
-    }
-
-    .section-title p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .gold { color: var(--gold-light); }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .card {
-      background: linear-gradient(145deg, #191919, #101010);
-      border: 1px solid #3a3020;
-      border-radius: 9px;
-      padding: 30px 24px;
-      min-height: 190px;
-      transition: .3s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold);
-    }
-
-    .card .symbol {
-      font-size: 30px;
-      color: var(--gold);
-    }
-
-    .card h3 {
-      margin: 14px 0 8px;
-      color: var(--gold-light);
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    #sobre {
-      background: #101010;
-      text-align: center;
-    }
-
-    .about {
-      max-width: 700px;
-      margin: auto;
-      color: var(--muted);
-    }
-
-    .about h2 {
-      color: var(--gold-light);
-      font-size: 30px;
-      margin-bottom: 18px;
-    }
-
-    .notice {
-      font-size: 12px;
-      color: #918979;
-      margin-top: 22px;
-    }
-
-    .contact {
-      text-align: center;
-      padding: 75px 8%;
-    }
-
-    footer {
-      border-top: 1px solid #292319;
-      text-align: center;
-      padding: 25px;
-      color: #888;
-      font-size: 12px;
-    }
-
-    @media (max-width: 650px) {
-      header {
-        flex-direction: column;
-        gap: 16px;
-      }
-
-      nav { gap: 16px; }
-
-      .hero {
-        min-height: 480px;
-        padding: 75px 7%;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      .section { padding: 65px 7%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Diamond</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:#fff;
+ font-family:Arial,sans-serif;text-align:center
+}
+header{padding:45px 15px 25px}
+h1{color:#d9b45b;letter-spacing:5px;font-size:34px}
+.gold{color:#d9b45b}
+p{color:#bbb;line-height:1.6}
+button{
+ background:linear-gradient(135deg,#d9b45b,#98702c);
+ color:#090909;border:0;border-radius:9px;
+ padding:13px 20px;font-weight:bold;
+ margin:8px;cursor:pointer
+}
+section{padding:25px 16px}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;max-width:850px;margin:25px auto
+}
+.card{
+ background:#171717;border:1px solid #4b3a1c;
+ border-radius:14px;padding:25px 15px
+}
+.card h2{color:#d9b45b}
+#resultado{color:#d9b45b;font-size:18px}
+footer{padding:30px;color:#777}
+</style>
 </head>
-
 <body>
 
-  <header>
-    <div class="brand">◆ BLACK <span>DIAMOND</span></div>
+<header>
+<h1>BLACK DIAMOND</h1>
+<p>O extraordinário começa aqui.</p>
+<p>Entre em um universo de entretenimento,
+desafios e experiências digitais.</p>
+<button onclick="document.getElementById('experiencias').scrollIntoView({behavior:'smooth'})">
+EXPLORAR EXPERIÊNCIAS
+</button>
+</header>
 
-    <nav>
-      <a href="#inicio">Início</a>
-      <a href="#experiencias">Experiências</a>
-      <a href="#sobre">Sobre</a>
-    </nav>
-  </header>
+<section id="experiencias">
+<h2 class="gold">Nossas experiências</h2>
+<p>Descubra, divirta-se e desafie seus conhecimentos.</p>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="hero-content">
-        <div class="eyebrow">GLOBAL DIGITAL ENTERTAINMENT</div>
+<div class="cards">
+<div class="card">
+<h2>🧠 Quiz</h2>
+<p>Teste seus conhecimentos!</p>
+<button onclick="quiz()">JOGAR AGORA</button>
+</div>
 
-        <h1>O extraordinário começa <span>aqui.</span></h1>
+<div class="card">
+<h2>🎯 Desafio</h2>
+<p>Vamos testar sua atenção?</p>
+<button onclick="desafio()">ACEITAR DESAFIO</button>
+</div>
 
-        <p>
-          Um universo digital de experiências,
-          entretenimento e inovação.
-          Bem-vindo ao mundo Black Diamond.
-        </p>
+<div class="card">
+<h2>💎 Curiosidades</h2>
+<p>Descubra fatos surpreendentes.</p>
+<button onclick="curiosidade()">DESCOBRIR</button>
+</div>
+</div>
 
-        <a class="button" href="#experiencias">
-          EXPLORAR EXPERIÊNCIAS
-        </a>
-      </div>
-    </section>
+<div id="resultado">Escolha uma experiência para começar!</div>
+</section>
 
-    <section class="section" id="experiencias">
-      <div class="section-title">
-        <div class="eyebrow">DESCUBRA NOSSO UNIVERSO</div>
-        <h2>Experiências <span class="gold">Black Diamond</span></h2>
-        <p>Entretenimento digital com identidade própria.</p>
-      </div>
+<section>
+<h2 class="gold">Seu universo digital</h2>
+<p>Novas experiências estão sendo preparadas.</p>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+VOLTAR AO INÍCIO
+</button>
+</section>
 
-      <div class="cards">
-        <article class="card">
-          <div class="symbol">◇</div>
-          <h3>Desafios interativos</h3>
-          <p>Experiências digitais para testar sua criatividade.</p>
-        </article>
+<footer>
+BLACK DIAMOND © 2026<br>
+Todos os direitos reservados.
+</footer>
 
-        <article class="card">
-          <div class="symbol">✧</div>
-          <h3>Quiz e curiosidades</h3>
-          <p>Conhecimento, descobertas e diversão em um só lugar.</p>
-        </article>
-
-        <article class="card">
-          <div class="symbol">◆</div>
-          <h3>Jogos casuais</h3>
-          <p>Um espaço para experiências recreativas e novidades.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="sobre">
-      <div class="about">
-        <div class="eyebrow">NOSSA IDENTIDADE</div>
-        <h2>Mais que entretenimento. Uma experiência.</h2>
-        <p>
-          A Black Diamond nasce com a proposta de unir
-          tecnologia, criatividade e entretenimento em
-          uma plataforma digital moderna e acessível.
-        </p>
-        <p class="notice">
-          Projeto em desenvolvimento. As experiências
-          desta página são demonstrativas e não envolvem
-          apostas, depósitos ou prêmios em dinheiro.
-        </p>
-      </div>
-    </section>
-
-    <section class="contact">
-      <div class="eyebrow">BLACK DIAMOND</div>
-      <h2>O seu próximo universo digital.</h2>
-      <br>
-      <a class="button" href="#inicio">VOLTAR AO INÍCIO</a>
-    </section>
-  </main>
-
-  <footer>
-    © <span id="year"></span> BLACK DIAMOND
-    — GLOBAL DIGITAL ENTERTAINMENT
-    <br>Todos os direitos reservados.
-  </footer>
-
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
-
+<script>
+function quiz(){
+ let r=prompt("Qual é o maior planeta do Sistema Solar?");
+ if(r===null)return;
+ document.getElementById("resultado").innerText=
+ r.trim().toLowerCase()==="júpiter" ||
+ r.trim().toLowerCase()==="jupiter"
+ ?"💎 Parabéns! Você acertou!":
+ "Não foi dessa vez! A resposta é Júpiter.";
+}
+function desafio(){
+ let n=Math.floor(Math.random()*10)+1;
+ let r=prompt("Desafio: qual número estou pensando, de 1 a 10?");
+ if(r===null)return;
+ document.getElementById("resultado").innerText=
+ Number(r)===n?"🎉 Você acertou!":
+ "O número era "+n+". Tente novamente!";
+}
+function curiosidade(){
+ const fatos=[
+ "Os polvos possuem três corações!",
+ "O mel pode durar milhares de anos quando armazenado corretamente.",
+ "A luz do Sol leva cerca de 8 minutos para chegar à Terra.",
+ "As girafas possuem a mesma quantidade de vértebras cervicais que os humanos."
+ ];
+ document.getElementById("resultado").innerText=
+ fatos[Math.floor(Math.random()*fatos.length)];
+}
+</script>
 </body>
 </html>
